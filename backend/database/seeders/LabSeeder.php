@@ -44,6 +44,14 @@ class LabSeeder extends Seeder
         }
 
         // data dummy
+        $adminId = User::where('username', 'admin')->value('id');
+
+        if (!$adminId) {
+            $this->command->error('Admin user tidak ditemukan');
+            return;
+        }
+
+
         $informations = [
             [
                 'jenis_informasi' => 'beasiswa',
@@ -106,9 +114,6 @@ class LabSeeder extends Seeder
                 'tautan_media_sosial' => 'https://instagram.com/dicoding',
             ],
         ];
-
-        // ambil id admin
-        $adminId = User::where('username', 'admin')->first()->id();
 
         foreach ($informations as $info) {
             // buat 'nama_key' otomatis dari nama informasi
