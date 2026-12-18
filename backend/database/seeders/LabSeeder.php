@@ -16,16 +16,16 @@ class LabSeeder extends Seeder
         $users = [
             [
                 'username' => 'admin',
-                'name' => 'Mahasiswa Coba',
+                'name' => 'Admin Gema Unja',
                 'email' => 'admin@unja.ac.id',
                 'password' => 'admingema1212',
                 'role' => 'admin',
             ],
             [
                 'username' => 'mahasiswa',
-                'name' => 'Admin Gema Unja',
+                'name' => 'Mahasiswa Viewer',
                 'email' => 'mahasiswa@unja.ac.id',
-                'password' => 'password123',
+                'password' => 'mahasiswaviewer',
                 'role' => 'viewer',
             ],
         ];
