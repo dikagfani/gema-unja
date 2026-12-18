@@ -1,0 +1,270 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "GEMA UNJA API",
+    "collectionId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+    "dateExported": "2026-12-18T11:11:11.727Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "bfd9c535-b3b6-4ecd-b7ea-2db30acc2916",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "GET Daftar Informasi",
+            "url": "http://127.0.0.1:8080/informations",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-18T10:53:02.704Z",
+            "modified": "2026-12-18T10:53:02.704Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ]
+        },
+        {
+            "_id": "31af7805-5ea6-4109-b603-dd979bb04937",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "GET Detail Informasi",
+            "url": "http://127.0.0.1:8080/informations/1",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-18T10:53:40.094Z",
+            "modified": "2026-12-18T10:53:40.094Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ]
+        },
+        {
+            "_id": "c2b9b1f4-0cae-4b9b-b8ff-f5945aa4596d",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "POST Login Admin",
+            "url": "http://127.0.0.1:8080/auth/login",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-18T10:54:25.943Z",
+            "modified": "2026-12-18T10:54:25.943Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"username\":\"admin\",",
+                    "  \"password\":\"admingema1212\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "e0c9ba62-079e-4739-8f8f-67db861ceeae",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "POST Tambah Data (admin)",
+            "url": "http://127.0.0.1:8080/informations",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-18T10:56:11.420Z",
+            "modified": "2026-12-18T10:56:11.420Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "    \"jenis_informasi\": \"lomba\",\r",
+                    "    \"nama_informasi\": \"Lomba Karya Tulis Ilmiah Nasional 2027\",\r",
+                    "    \"penyelenggara\": \"Kemendikbudristek\",\r",
+                    "    \"deskripsi\": \"Kompetisi penulisan karya ilmiah tingkat nasional untuk mahasiswa S1. Tema tahun ini adalah sains terapan untuk pembangunan berkelanjutan di kawasan timur Indonesia.\",\r",
+                    "    \"benefit\": \"Hadiah total Rp 45.000.000, medali, sertifikat nasional, dan publikasi di jurnal terakreditasi.\",\r",
+                    "    \"persyaratan\": \"Mahasiswa aktif S1/D4 semester 3-7, tim 2-3 orang, karya belum pernah memenangkan lomba serupa, melampirkan surat keterangan aktif kuliah.\",\r",
+                    "    \"tanggal_pembukaan\": \"2027-01-10\",\r",
+                    "    \"tanggal_penutupan\": \"2027-02-28\",\r",
+                    "    \"tautan_pendaftaran\": \"https://kemdikbud.go.id/lkti-2027\",\r",
+                    "    \"tautan_media_sosial\": \"https://instagram.com/lkti.nasional\"\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "7|yTMvLmmh7DWdkFMrTYgEaeIK6m8IsXpTe2lUi5rzd3d8d3b5"
+            }
+        },
+        {
+            "_id": "11b75960-e451-4ca4-85af-2ea4783b7e55",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "POST Login MHS Copy",
+            "url": "http://127.0.0.1:8080/auth/login",
+            "method": "POST",
+            "sortNum": 85000,
+            "created": "2026-12-18T11:08:25.628Z",
+            "modified": "2026-12-18T11:08:25.628Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"username\":\"mahasiswa\",",
+                    "  \"password\":\"mahasiswaviewer\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f5b7ae12-bdc4-48ac-a455-aa554064c460",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "POST Tambah Data (Viewer - Uji 403)",
+            "url": "http://127.0.0.1:8080/informations",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2026-12-18T11:07:47.400Z",
+            "modified": "2026-12-18T11:07:47.400Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "    \"jenis_informasi\": \"ukm\",\r",
+                    "    \"nama_informasi\": \"Open Recruitment UKM Riset dan Teknologi\",\r",
+                    "    \"penyelenggara\": \"UKM RIT Universitas Jambi\",\r",
+                    "    \"deskripsi\": \"Pembukaan anggota baru UKM Riset dan Teknologi Universitas Jambi untuk periode kepengurusan 2027. Terbuka untuk seluruh mahasiswa Unja dari semua fakultas tanpa syarat jurusan.\",\r",
+                    "    \"benefit\": \"Pendampingan penelitian, akses laboratorium kampus, biaya lomba ditanggung UKM, sertifikat keaktifan, dan jejaring alumni peneliti.\",\r",
+                    "    \"persyaratan\": \"Mahasiswa aktif Universitas Jambi minimal semester 2, memiliki minat di bidang riset, bersedia mengikuti pelatihan dasar metodologi penelitian.\",\r",
+                    "    \"tanggal_pembukaan\": \"2026-12-20\",\r",
+                    "    \"tanggal_penutupan\": \"2027-01-05\",\r",
+                    "    \"tautan_pendaftaran\": \"https://unja.ac.id/ukm-rit/rekrutmen\",\r",
+                    "    \"tautan_media_sosial\": \"https://instagram.com/rit.unja\"\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "8|RmeVvk7IgqpkETRGW3pB5s9zpg4q4yWXdDZvNJtl88e73294"
+            }
+        },
+        {
+            "_id": "03cbd737-5ec3-45fb-8665-76866a038ea3",
+            "colId": "c30ba1c1-4847-4a26-995b-01f846a6a842",
+            "containerId": "",
+            "name": "POST Data Tidak Valid (Uji 422)",
+            "url": "http://127.0.0.1:8080/informations",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-18T11:09:33.178Z",
+            "modified": "2026-12-18T11:09:33.178Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "User-Agent",
+                    "value": "Thunder Client (https://www.thunderclient.com)",
+                    "isDisabled": true
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "    \"jenis_informasi\": \"bootcamp\",\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "7|yTMvLmmh7DWdkFMrTYgEaeIK6m8IsXpTe2lUi5rzd3d8d3b5"
+            }
+        }
+    ],
+    "ref": "9KXGsceeP0Y-iwbQFvUF2qhYZ2rocZmQ9sDwdeerOEL1eSznJbeK734ULXf2kcmMzrxT4I4zClMZV3sqyokfJA"
+}
