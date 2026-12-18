@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Information extends Model
 {
+    // Paksa model menggunakan tabel 'informations'
     protected $table = 'informations';
 
     protected $fillable = [
