@@ -1,0 +1,119 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/information_model.dart';
+
+class ApiService {
+  // Ganti ke IP laptop jika tes di HP fisik
+  static const String baseUrl = 'http://127.0.0.1:8080';
+
+  static Map<String, String> _headers({String? token}) => {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        if (token != null) 'Authorization': 'Bearer $token',
+      };
+
+  // Simpan & ambil token login
+  static Future<void> saveToken(String token) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('auth_token', token);
+  }
+
+  static Future<String?> getToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('auth_token');
+  }
+
+  static Future<void> logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('auth_token');
+  }
+
+  // 1. POST Login (Admin atau Mahasiswa)
+  static Future<dynamic> login(String username, String password) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/auth/login'),
+      headers: _headers(),
+      body: jsonEncode({
+        'username': username,
+        'password': password,
+      }),
+    );
+
+    final body = jsonDecode(response.body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final token = body['token'] ?? body['data']?['token'];
+      if (token != null) {
+        await saveToken(token);
+      }
+      return {'success': true, 'data': body};
+    } else {
+      return {'success': false, 'message': body['message'] ?? 'Login gagal'};
+    }
+  }
+
+  // 2. GET Daftar Informasi
+  static Future<List<Information>> getInformations() async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/informations'),
+      headers: _headers(),
+    );
+
+    if (response.statusCode == 200) {
+      final decoded = jsonDecode(response.body);
+      final List listData = decoded is List
+      ? decoded
+      : decoded['informations'] ?? decoded['data'] ?? [];
+      return listData.map((item) => Information.fromJson(item)).toList();
+    } else {
+      throw Exception('Gagal memuat daftar informasi (${response.statusCode})');
+    }
+  }
+
+  // 3. GET Detail Informasi
+  static Future<Information> getInformationDetail(int id) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/informations/$id'),
+      headers: _headers(),
+    );
+
+    if (response.statusCode == 200) {
+      final decoded = jsonDecode(response.body);
+      final data = decoded['data'] ?? decoded;
+      return Information.fromJson(data);
+    } else {
+      throw Exception('Gagal memuat detail informasi (${response.statusCode})');
+    }
+  }
+
+  // 4. POST Tambah Data (Khusus Admin)
+  static Future<dynamic> createInformation(Information info) async {
+    final token = await getToken();
+    final response = await http.post(
+      Uri.parse('$baseUrl/informations'),
+      headers: _headers(token: token),
+      body: jsonEncode(info.toJson()),
+    );
+
+    final body = jsonDecode(response.body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      return {'success': true, 'data': body};
+    } else if (response.statusCode == 403) {
+      return {
+        'success': false,
+        'message': 'Akses ditolak: hanya Admin yang boleh menambah data.'
+      };
+    } else if (response.statusCode == 422) {
+      return {
+        'success': false,
+        'message': body['message'] ?? 'Data tidak valid.',
+        'errors': body['errors']
+      };
+    } else {
+      return {
+        'success': false,
+        'message': body['message'] ?? 'Gagal menambah data'
+      };
+    }
+  }
+}
