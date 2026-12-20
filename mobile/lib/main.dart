@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screens.dart'; // disesuaikan dengan nama file kamu yang pakai huruf 's'
+import 'screens/home_screens.dart';
 
 void main() {
   runApp(const GemaUnjaApp());
@@ -14,10 +14,21 @@ class GemaUnjaApp extends StatelessWidget {
       title: 'GEMA UNJA',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorSchemeSeed: Colors.orange,
         useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFFFD43B),
+          primary: const Color(0xFFFFD43B),
+          secondary: const Color(0xFF263449),
+          surface: Colors.white,
+        ),
+        scaffoldBackgroundColor: Colors.white,
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(color: Color(0xFF263449)),
+          bodyMedium: TextStyle(color: Color(0xFF263449)),
+        ),
       ),
-      home: const HomeScreen(),
+
+      home: const HomeScreen(), // Halaman pertama aplikasi
     );
   }
 }
