@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/information_model.dart';
 import '../services/api_service.dart';
+import '../main.dart';
 import 'detail_screens.dart';
 import 'login_screen.dart';
 
@@ -20,11 +21,6 @@ class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey _categoryKey = GlobalKey();                              // Key untuk menuju bagian kategori ketika tombol Jelajahi diklik
   String? _selectedCategory; // Menyimpan kategori yang sedang dipilih
   String _searchQuery = '';  // Menyimpan kata yang diketik pada kolom pencarian
-  // BAGIAN 3: Mengatur warna utama aplikasi GEMA UNJA
-  static const Color primaryYellow = Color(0xFFFFD43B);
-  static const Color lightYellow = Color(0xFFFFF5CC);
-  static const Color darkText = Color(0xFF263449);
-  static const Color secondaryText = Color(0xFF7A8493);
   // BAGIAN 4: DATA KATEGORI Mengatur nama dan ikon lima kategori informasi
   final List<Map<String, dynamic>> _categories = [
     {'name': 'Beasiswa', 'value': 'beasiswa', 'icon': Icons.school_outlined},
@@ -124,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(             // Border kuning ketika kategori dipilih
-            color: isSelected ? primaryYellow : const Color(0xFFE8EAF0),
+            color: isSelected ? GemaColors.primaryYellow : const Color(0xFFE8EAF0),
             width: isSelected ? 2 : 1,
           ),
           boxShadow: [
@@ -144,14 +140,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: _getCategoryColor(categoryValue),
                 shape: BoxShape.circle,
               ),
-              child: Icon(category['icon'], color: darkText, size: 23),   // Ikon kategori
+              child: Icon(category['icon'], color: GemaColors.darkText, size: 23),   // Ikon kategori
             ),
             const SizedBox(height: 10),
             Text(
               category['name'],   // Nama kategori
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: darkText,
+                color: GemaColors.darkText,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
@@ -192,7 +188,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(           // Border berubah kuning saat hover
-                    color: isHovered ? primaryYellow : const Color(0xFFE8EAF0),
+                    color: isHovered ? GemaColors.primaryYellow : const Color(0xFFE8EAF0),
                   ),
                   boxShadow: [                 // Bayangan bertambah saat hover
                     BoxShadow(
@@ -226,13 +222,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                           .substring(1)
                                           .toLowerCase(),
                             style: const TextStyle(
-                              color: darkText,
+                              color: GemaColors.darkText,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
-                        const Icon(Icons.chevron_right, color: secondaryText),
+                        const Icon(Icons.chevron_right, color: GemaColors.secondaryText),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -241,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: darkText,
+                        color: GemaColors.darkText,
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
@@ -253,14 +249,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         const Icon(
                           Icons.business_outlined,
                           size: 15,
-                          color: secondaryText,
+                          color: GemaColors.secondaryText,
                         ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             info.penyelenggara,
                             style: const TextStyle(
-                              color: secondaryText,
+                              color: GemaColors.secondaryText,
                               fontSize: 12,
                             ),
                           ),
@@ -274,13 +270,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         const Icon(
                           Icons.calendar_today_outlined,
                           size: 15,
-                          color: secondaryText,
+                          color: GemaColors.secondaryText,
                         ),
                         const SizedBox(width: 6),
                         Text(
                           'Tutup: ${_formatDate(info.tanggalPenutupan)}',
                           style: const TextStyle(
-                            color: secondaryText,
+                            color: GemaColors.secondaryText,
                             fontSize: 12,
                           ),
                         ),
@@ -306,14 +302,14 @@ class _HomeScreenState extends State<HomeScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: lightYellow,
+            color: GemaColors.lightYellow,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [const Text('Halo, Mahasiswa Unja!!',  // Judul banner
                 style: TextStyle(
-                  color: darkText,
+                  color: GemaColors.darkText,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -323,14 +319,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 'Temukan berbagai informasi beasiswa, '   // Deskripsi banner
                 'lomba, dan kegiatan menarik untuk '
                 'mengembangkan potensimu.',
-                style: TextStyle(color: darkText, fontSize: 13, height: 1.5),
+                style: TextStyle(color: GemaColors.darkText, fontSize: 13, height: 1.5),
               ),
               const SizedBox(height: 16),
               ElevatedButton(                     // Tombol untuk menuju bagian kategori
                 onPressed: _scrollToCategories,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryYellow,
-                  foregroundColor: darkText,
+                  backgroundColor: GemaColors.primaryYellow,
+                  foregroundColor: GemaColors.darkText,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
@@ -361,8 +357,8 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             decoration: InputDecoration(
               hintText: 'Cari informasi...',
-              hintStyle: const TextStyle(color: secondaryText, fontSize: 13),
-              prefixIcon: const Icon(Icons.search, color: secondaryText),
+              hintStyle: const TextStyle(color: GemaColors.secondaryText, fontSize: 13),
+              prefixIcon: const Icon(Icons.search, color: GemaColors.secondaryText),
               suffixIcon: _searchQuery.isNotEmpty   // Tombol hapus pencarian
                   ? IconButton(
                       icon: const Icon(Icons.close),
@@ -385,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
             children: [const Text('Kategori Informasi',    // Judul bagian kategori
                 style: TextStyle(
-                  color: darkText,
+                  color: GemaColors.darkText,
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),
@@ -413,7 +409,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         });
                       },
                       child: const Text('Tampilkan semua kategori',
-                        style: TextStyle(color: darkText, fontSize: 10),
+                        style: TextStyle(color: GemaColors.darkText, fontSize: 10),
                       ),
                     ),
                   ),
@@ -428,13 +424,13 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             const Text('Informasi Terbaru',
               style: TextStyle(
-                color: darkText,
+                color: GemaColors.darkText,
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text('${filteredItems.length} informasi',   // Menampilkan jumlah informasi
-              style: const TextStyle(color: secondaryText, fontSize: 11),
+              style: const TextStyle(color: GemaColors.secondaryText, fontSize: 11),
             ),
           ],
         ),
@@ -452,18 +448,18 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             child: const Column(
               children: [
-                Icon(Icons.search_off, size: 40, color: secondaryText),
+                Icon(Icons.search_off, size: 40, color: GemaColors.secondaryText),
                 SizedBox(height: 10),
                 Text('Informasi tidak ditemukan',
                   style: TextStyle(
-                    color: darkText,
+                    color: GemaColors.darkText,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 SizedBox(height: 5),
                 Text('Coba gunakan kata kunci atau kategori lain.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: secondaryText, fontSize: 12),
+                  style: TextStyle(color: GemaColors.secondaryText, fontSize: 12),
                 ),
               ],
             ),
@@ -481,7 +477,7 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         title: const Text('GEMA UNJA',
           style: TextStyle(
-            color: darkText,
+            color: GemaColors.darkText,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -499,8 +495,8 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: const Icon(Icons.admin_panel_settings, size: 18),
               label: const Text('Login Admin'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: primaryYellow,
-                foregroundColor: darkText,
+                backgroundColor: GemaColors.primaryYellow,
+                foregroundColor: GemaColors.darkText,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
@@ -521,7 +517,7 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {    // UI 14.4: LOADING Ditampilkan ketika data sedang dimuat
               return const Center(
-                child: CircularProgressIndicator(color: primaryYellow),
+                child: CircularProgressIndicator(color: GemaColors.primaryYellow),
               );
             }
             if (snapshot.hasError) {                                      // UI 14.5: ERROR Ditampilkan jika gagal mengambil data dari API
@@ -538,15 +534,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 12),
                   Text('Gagal memuat data:\n${snapshot.error}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: darkText),
+                    style: const TextStyle(color: GemaColors.darkText),
                   ),
                   const SizedBox(height: 16),
                   Center(                     // Tombol untuk mencoba mengambil data kembali
                     child: ElevatedButton(
                       onPressed: _loadData,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryYellow,
-                        foregroundColor: darkText,
+                        backgroundColor: GemaColors.primaryYellow,
+                        foregroundColor: GemaColors.darkText,
                       ),
                       child: const Text('Coba Lagi'),
                     ),
