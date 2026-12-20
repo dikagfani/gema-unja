@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screens.dart';
 
+class GemaColors {
+  static const Color primaryYellow = Color(0xFFFFD43B); // Kuning utama
+  static const Color lightYellow = Color(0xFFFFF5CC); // Kuning muda
+  static const Color darkText = Color(0xFF263449);
+  static const Color secondaryText = Color(0xFF7A8493);
+  static const Color background = Color(0xFFFFFFFF); // Putih
+}
+
 void main() {
   runApp(const GemaUnjaApp());
 }
