@@ -5,15 +5,14 @@ import '../main.dart';
 import 'detail_screens.dart';
 import 'login_screen.dart';
 
-// BAGIAN 1: HOME SCREEN Halaman utama aplikasi GEMA UNJA
+// BAGIAN 1: Halaman HomeScreen aplikasi GEMA UNJA
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-// BAGIAN 2: STATE DAN CONTROLLER untuk menyimpan data dan mengatur interaksi UI
-// Menampung data informasi yang diambil dari API Laravel
+// BAGIAN 2: STATE DAN CONTROLLER untuk menyimpan data dan mengatur interaksi UI halaman Home
 class _HomeScreenState extends State<HomeScreen> {
   late Future<List<Information>> _futureInfos;
   final TextEditingController _searchController = TextEditingController(); // Controller untuk mengatur kolom pencarian
@@ -21,7 +20,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey _categoryKey = GlobalKey();                              // Key untuk menuju bagian kategori ketika tombol Jelajahi diklik
   String? _selectedCategory; // Menyimpan kategori yang sedang dipilih
   String _searchQuery = '';  // Menyimpan kata yang diketik pada kolom pencarian
-  // BAGIAN 4: DATA KATEGORI Mengatur nama dan ikon lima kategori informasi
+
+// BAGIAN 3: DATA KATEGORI Mengatur nama dan ikon lima kategori informasi
   final List<Map<String, dynamic>> _categories = [
     {'name': 'Beasiswa', 'value': 'beasiswa', 'icon': Icons.school_outlined},
     {'name': 'Lomba', 'value': 'lomba', 'icon': Icons.emoji_events_outlined},
@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
     {'name': 'Bootcamp','value': 'bootcamp','icon': Icons.rocket_launch_outlined},
   ];
   
-  // BAGIAN 5: Mengambil data API ketika halaman pertama kali dibuka
+// BAGIAN 4: Mengatur proses awal dan akhir halaman Home
   @override
   void initState() {
     super.initState();
@@ -41,25 +41,23 @@ class _HomeScreenState extends State<HomeScreen> {
     _scrollController.dispose();
     super.dispose();
   }
-  // BAGIAN 6: LOAD DATA Digunakan untuk memuat ulang data dari API
-  void _loadData() {
+  void _loadData() {                                // LOAD DATA Digunakan untuk memuat ulang data dari API
     setState(() {
       _futureInfos = ApiService.getInformations();
     });
   }
-  // BAGIAN 7: NAVIGASI KE KATEGORI Mengarahkan halaman ke bagian kategori saat Jelajahi diklik
-  void _scrollToCategories() {
+  void _scrollToCategories() {                      // NAVIGASI KE KATEGORI Mengarahkan halaman ke bagian kategori saat Jelajahi diklik
     Scrollable.ensureVisible(
       _categoryKey.currentContext!,
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
   }
-  // BAGIAN 8: FORMAT TANGGAL Mengubah format tanggal dari YYYY-MM-DD menjadi DD/MM/YYYY
+
+// BAGIAN 5 : FORMAT TANGGAL Mengubah format tanggal dari YYYY-MM-DD menjadi DD/MM/YYYY
   String _formatDate(String date) {
     try {
       final parsedDate = DateTime.parse(date);
-
       return '${parsedDate.day.toString().padLeft(2, '0')}/'
           '${parsedDate.month.toString().padLeft(2, '0')}/'
           '${parsedDate.year}';
@@ -67,24 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return date;
     }
   }
-  // BAGIAN 9: WARNA BADGE KATEGORI Mengatur warna label kategori pada card informasi
-  Color _getCategoryColor(String category) {
-    switch (category.toLowerCase()) {
-      case 'beasiswa':
-        return const Color(0xFFE8F0FF);
-      case 'lomba':
-        return const Color(0xFFFFF0D9);
-      case 'ukm':
-        return const Color(0xFFE6F6EC);
-      case 'workshop':
-        return const Color(0xFFF1E9FF);
-      case 'bootcamp':
-        return const Color(0xFFFFE9E9);
-      default:
-        return const Color(0xFFF0F0F0);
-    }
-  }
-  // BAGIAN 10: FILTER INFORMASI Mengatur pencarian dan penyaringan berdasarkan kategori
+// BAGIAN 6: FILTER INFORMASI Mengatur pencarian dan penyaringan berdasarkan kategori
   List<Information> _filterInformations(List<Information> items) {
     return items.where((info) {
       final matchesCategory =               // Filter berdasarkan kategori yang dipilih
@@ -98,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return matchesCategory && matchesSearch;
     }).toList();
   }
-  // BAGIAN 11: UI CARD KATEGORI Mengatur tampilan setiap kartu kategori
+// BAGIAN 7: UI CARD KATEGORI Mengatur tampilan setiap kartu kategori
   Widget _buildCategoryCard(Map<String, dynamic> category) {
     final String categoryValue = category['value'];               // Mengambil nilai kategori yang sedang dipilih
     final bool isSelected = _selectedCategory == categoryValue;   // Mengecek apakah kategori ini sedang aktif
@@ -137,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
               width: 42,
               height: 42,
               decoration: BoxDecoration(    // Kotak kecil berwarna kuning untuk ikon kategori
-                color: _getCategoryColor(categoryValue),
+                color: GemaColors.getCategoryColor(categoryValue),
                 shape: BoxShape.circle,
               ),
               child: Icon(category['icon'], color: GemaColors.darkText, size: 23),   // Ikon kategori
@@ -157,7 +138,8 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-  // BAGIAN 12: UI CARD INFORMASI Mengatur tampilan informasi terbaru dari API
+
+// BAGIAN 8: UI CARD INFORMASI Mengatur tampilan informasi terbaru dari API
   Widget _buildInformationCard(Information info) {
     bool isHovered = false;   // Menyimpan kondisi hover
     return StatefulBuilder(
@@ -211,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: _getCategoryColor(info.jenisInformasi),
+                            color: GemaColors.getCategoryColor(info.jenisInformasi),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
@@ -291,14 +273,15 @@ class _HomeScreenState extends State<HomeScreen> {
       },
     );
   }
-  // BAGIAN 13: KONTEN HALAMAN HOME Mengatur susunan banner, search, kategori, dan informasi
+
+// BAGIAN 9: KONTEN HALAMAN HOME Mengatur susunan banner, search, kategori, dan informasi
   Widget _buildHomeContent(List<Information> items) {
     final filteredItems = _filterInformations(items);   // Mengambil data yang sudah difilter
     return ListView(
       controller: _scrollController,
       padding: const EdgeInsets.all(16),
       children: [
-        Container(                                    // UI 13.1: BANNER HALO MAHASISWA
+        Container(                                    // BANNER HALO MAHASISWA
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -336,14 +319,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: const Text('Jelajahi',
+                child: const Text('Jelajahi',                       //Button Jelajahi
+                style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
             ],
           ),
         ),
         const SizedBox(height: 24),
-        Container(                    // UI 13.2: SEARCH BAR
+        Container(                    //Search Bar
           decoration: BoxDecoration(
             color: const Color(0xFFF7F8FA),
             borderRadius: BorderRadius.circular(12),
@@ -376,7 +360,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 24),
-        Container(                  // UI 13.3: KATEGORI INFORMASI lima kategori dalam bentuk horizontal
+        Container(                  //KATEGORI INFORMASI lima kategori dalam bentuk horizontal
           key: _categoryKey,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
             children: [const Text('Kategori Informasi',    // Judul bagian kategori
@@ -418,7 +402,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 24),
-        // UI 13.4: INFORMASI TERBARU informasi yang diperoleh dari API
+        // INFORMASI TERBARU informasi yang diperoleh dari API
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -467,13 +451,14 @@ class _HomeScreenState extends State<HomeScreen> {
       ],
     );
   }
-  // BAGIAN 14: MAIN HOME SCREEN Mengatur Scaffold, AppBar, RefreshIndicator, FutureBuilder, loading, dan error
+
+// BAGIAN 10 MAIN HOME SCREEN Mengatur Scaffold, AppBar, RefreshIndicator, FutureBuilder, loading, dan error
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,    // Warna background halaman
-      appBar: AppBar(                     // UI 14.1: APP BAR / HEADER GEMA UNJA dan tombol Login Admin
-        backgroundColor: Colors.white,
+      backgroundColor: GemaColors.background,    // Warna background halaman
+      appBar: AppBar(                     // APP BAR 
+        backgroundColor: GemaColors.background,
         elevation: 0,
         title: const Text('GEMA UNJA',
           style: TextStyle(
@@ -493,7 +478,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ).then((_) => _loadData());
               },
               icon: const Icon(Icons.admin_panel_settings, size: 18),
-              label: const Text('Login Admin'),
+              label: const Text('Login Admin',
+              style: TextStyle(fontWeight: FontWeight.bold),),
               style: ElevatedButton.styleFrom(
                 backgroundColor: GemaColors.primaryYellow,
                 foregroundColor: GemaColors.darkText,
@@ -506,21 +492,21 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      // UI 14.2: REFRESH INDICATOR Memungkinkan pengguna menarik halaman ke bawah untuk memuat ulang data informasi
+      //REFRESH INDICATOR Memungkinkan pengguna menarik halaman ke bawah untuk memuat ulang data informasi
       body: RefreshIndicator(
         onRefresh: () async {
           _loadData();
           await _futureInfos;
         },
-        child: FutureBuilder<List<Information>>(                          // UI 14.3: FUTURE BUILDER Mengatur proses pengambilan data dari API
+        child: FutureBuilder<List<Information>>(                          //FUTURE BUILDER Mengatur proses pengambilan data dari API
           future: _futureInfos,
           builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {    // UI 14.4: LOADING Ditampilkan ketika data sedang dimuat
+            if (snapshot.connectionState == ConnectionState.waiting) {    //LOADING Ditampilkan ketika data sedang dimuat
               return const Center(
                 child: CircularProgressIndicator(color: GemaColors.primaryYellow),
               );
             }
-            if (snapshot.hasError) {                                      // UI 14.5: ERROR Ditampilkan jika gagal mengambil data dari API
+            if (snapshot.hasError) {                                      //ERROR Ditampilkan jika gagal mengambil data dari API
               return ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(24),
