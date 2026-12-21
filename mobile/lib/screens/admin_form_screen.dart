@@ -3,9 +3,11 @@ import '../main.dart';
 import '../models/information_model.dart';
 import '../services/api_service.dart';
 
-//BAGIAN 1 : Halaman Form Tambah Informasi
+//BAGIAN 1 : Halaman Form Tambah & Edit Informasi
 class AdminFormScreen extends StatefulWidget {
-  const AdminFormScreen({super.key});
+  final Information? information;
+
+  const AdminFormScreen({super.key, this.information});
 
   @override
   State<AdminFormScreen> createState() => _AdminFormScreenState();
@@ -26,11 +28,48 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
   final _sosmedCtrl = TextEditingController();
   bool _isSaving = false;
 
-//BAGIAN 3 : Proses Penyimpanan Informasi (Mengirim Data Informasi ke API)
+  bool get _isEditMode => widget.information != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final info = widget.information;
+    if (info != null) {
+      _jenisCtrl.text = info.jenisInformasi;
+      _namaCtrl.text = info.namaInformasi;
+      _penyelenggaraCtrl.text = info.penyelenggara;
+      _deskripsiCtrl.text = info.deskripsi;
+      _benefitCtrl.text = info.benefit;
+      _syaratCtrl.text = info.persyaratan;
+      _bukaCtrl.text = info.tanggalPembukaan;
+      _tutupCtrl.text = info.tanggalPenutupan;
+      _daftarCtrl.text = info.tautanPendaftaran;
+      _sosmedCtrl.text = info.tautanMediaSosial;
+    }
+  }
+
+  @override
+  void dispose() {
+    _jenisCtrl.dispose();
+    _namaCtrl.dispose();
+    _penyelenggaraCtrl.dispose();
+    _deskripsiCtrl.dispose();
+    _benefitCtrl.dispose();
+    _syaratCtrl.dispose();
+    _bukaCtrl.dispose();
+    _tutupCtrl.dispose();
+    _daftarCtrl.dispose();
+    _sosmedCtrl.dispose();
+    super.dispose();
+  }
+
+//BAGIAN 3 : Proses Penyimpanan Informasi (Tambah / Edit ke API)
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
+
     final info = Information(
+      id: widget.information?.id,
       jenisInformasi: _jenisCtrl.text.trim(),
       namaInformasi: _namaCtrl.text.trim(),
       penyelenggara: _penyelenggaraCtrl.text.trim(),
@@ -44,13 +83,36 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
     );
 
     try {
-      final res = await ApiService.createInformation(info);
+      final res = _isEditMode
+          ? await ApiService.updateInformation(
+              widget.information!.id!,
+              {
+                'jenis_informasi': info.jenisInformasi,
+                'nama_informasi': info.namaInformasi,
+                'penyelenggara': info.penyelenggara,
+                'deskripsi': info.deskripsi,
+                'benefit': info.benefit,
+                'persyaratan': info.persyaratan,
+                'tanggal_pembukaan': info.tanggalPembukaan,
+                'tanggal_penutupan': info.tanggalPenutupan,
+                'tautan_pendaftaran': info.tautanPendaftaran,
+                'tautan_media_sosial': info.tautanMediaSosial,
+              },
+            )
+          : await ApiService.createInformation(info);
+
       if (!mounted) return;
       if (res['success'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Berhasil menambahkan informasi!')),
+          SnackBar(
+            content: Text(
+              _isEditMode
+                  ? 'Berhasil memperbarui informasi!'
+                  : 'Berhasil menambahkan informasi!',
+            ),
+          ),
         );
-        Navigator.pop(context);
+        Navigator.pop(context, true);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(res['message'] ?? 'Gagal menyimpan data')),
@@ -65,6 +127,7 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
       if (mounted) setState(() => _isSaving = false);
     }
   }
+
 //BAGIAN 4: UI FORM INPUT (Mengatur tampilan kolom input)
   Widget _field(String label, TextEditingController ctrl, {int maxLines = 1}) {
     return Padding(
@@ -72,18 +135,18 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
       child: TextFormField(
         controller: ctrl,
         maxLines: maxLines,
-        style: const TextStyle(                   //Teks Input
-          fontSize: 14, 
-          color: GemaColors.darkText
-          ),
+        style: const TextStyle(
+          fontSize: 14,
+          color: GemaColors.darkText,
+        ),
         cursorColor: GemaColors.primaryYellow,
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: const TextStyle(            //Teks Label
+          labelStyle: const TextStyle(
             color: GemaColors.darkText,
             fontSize: 12,
           ),
-          floatingLabelStyle: const TextStyle(    //Teks Label di atas
+          floatingLabelStyle: const TextStyle(
             color: GemaColors.darkText,
             fontSize: 12,
           ),
@@ -124,6 +187,7 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
       ),
     );
   }
+
 //BAGIAN 5: MAIN ADMIN FORM SCREEN (Mengatur AppBar, form, dan tombol simpan)
   @override
   Widget build(BuildContext context) {
@@ -132,21 +196,22 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
       appBar: AppBar(
         backgroundColor: GemaColors.background,
         elevation: 0,
-        title: const Text('Tambah Informasi (Admin)'),
-        actions: [                                      //Action Icon Logout
+        title: Text(
+          _isEditMode ? 'Edit Informasi (Admin)' : 'Tambah Informasi (Admin)',
+        ),
+        actions: [
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout),
             onPressed: () async {
               await ApiService.logout();
-              if (!mounted) return;
+              if (!context.mounted) return;
               Navigator.pop(context);
             },
           ),
         ],
       ),
-
-      body: Center(                   //Form Admin
+      body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
           child: Form(
@@ -154,22 +219,25 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                const Text('Tambah Informasi Baru',     // Judul dan Deskripsi Form
-                  style: TextStyle(
+                Text(
+                  _isEditMode ? 'Edit Informasi' : 'Tambah Informasi Baru',
+                  style: const TextStyle(
                     color: GemaColors.darkText,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text('Lengkapi formulir berikut untuk menambahkan informasi ke GEMA UNJA',
-                  style: TextStyle(
+                Text(
+                  _isEditMode
+                      ? 'Perbarui data yang diperlukan lalu tekan simpan perubahan'
+                      : 'Lengkapi formulir berikut untuk menambahkan informasi ke GEMA UNJA',
+                  style: const TextStyle(
                     color: GemaColors.secondaryText,
                     fontSize: 13,
                     height: 1.5,
                   ),
                 ),
-
                 const SizedBox(height: 28),
 
                 // FORM DATA INFORMASI
@@ -188,7 +256,7 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
 
                 const SizedBox(height: 8),
 
-                SizedBox(                // Button Simpan
+                SizedBox(
                   height: 48,
                   child: ElevatedButton(
                     onPressed: _isSaving ? null : _submit,
@@ -210,8 +278,9 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
                               strokeWidth: 2,
                             ),
                           )
-                        : const Text('Simpan Informasi',
-                            style: TextStyle(
+                        : Text(
+                            _isEditMode ? 'Simpan Perubahan' : 'Simpan Informasi',
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
                             ),
