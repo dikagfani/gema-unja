@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/information_model.dart';
@@ -10,7 +11,7 @@ class ApiService {
   static Map<String, String> _headers({String? token}) => {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        if (token != null) 'Authorization': 'Bearer $token',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
   // Simpan & ambil token login
@@ -30,7 +31,7 @@ class ApiService {
   }
 
   // 1. POST Login (Admin atau Mahasiswa)
-  static Future<dynamic> login(String username, String password) async {
+  static Future login(String username, String password) async {
     final response = await http.post(
       Uri.parse('$baseUrl/auth/login'),
       headers: _headers(),
@@ -42,11 +43,23 @@ class ApiService {
 
     final body = jsonDecode(response.body);
     if (response.statusCode == 200 || response.statusCode == 201) {
-      final token = body['token'] ?? body['data']?['token'];
-      if (token != null) {
-        await saveToken(token);
+      final token = body['accessToken'] ??
+          body['token'] ??
+          body['access_token'] ??
+          body['data']?['accessToken'] ??
+          body['data']?['token'];
+
+      if (token != null && token.toString().isNotEmpty) {
+        await saveToken(token.toString());
+        return {'success': true, 'data': body};
       }
-      return {'success': true, 'data': body};
+
+      // Bantu cek di console kalau nama key token dari backend berbeda
+      debugPrint('LOGIN RESPONSE TANPA TOKEN: $body');
+      return {
+        'success': false,
+        'message': 'Token tidak ditemukan di response login.'
+      };
     } else {
       return {'success': false, 'message': body['message'] ?? 'Login gagal'};
     }
@@ -62,8 +75,8 @@ class ApiService {
     if (response.statusCode == 200) {
       final decoded = jsonDecode(response.body);
       final List listData = decoded is List
-      ? decoded
-      : decoded['informations'] ?? decoded['data'] ?? [];
+          ? decoded
+          : decoded['informations'] ?? decoded['data'] ?? [];
       return listData.map((item) => Information.fromJson(item)).toList();
     } else {
       throw Exception('Gagal memuat daftar informasi (${response.statusCode})');
@@ -87,8 +100,15 @@ class ApiService {
   }
 
   // 4. POST Tambah Data (Khusus Admin)
-  static Future<dynamic> createInformation(Information info) async {
+  static Future createInformation(Information info) async {
     final token = await getToken();
+    if (token == null || token.isEmpty) {
+      return {
+        'success': false,
+        'message': 'Sesi habis. Silakan login ulang.'
+      };
+    }
+
     final response = await http.post(
       Uri.parse('$baseUrl/informations'),
       headers: _headers(token: token),
@@ -117,22 +137,62 @@ class ApiService {
     }
   }
 
-  // 5. PUT Edit Informasi (Admin)
-  static Future<bool> updateInformation(int id, Map<String, dynamic> data) async {
+  // 5. PUT Edit Informasi (Khusus Admin)
+  static Future updateInformation(
+    int id,
+    Map<String, dynamic> data,
+  ) async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) {
+      return {
+        'success': false,
+        'message': 'Sesi habis. Silakan login ulang.'
+      };
+    }
+
     final response = await http.put(
       Uri.parse('$baseUrl/informations/$id'),
-      headers: _headers(),
+      headers: _headers(token: token),
       body: jsonEncode(data),
     );
-    return response.statusCode == 200;
+
+    final body = jsonDecode(response.body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      return {'success': true, 'data': body};
+    } else if (response.statusCode == 403) {
+      return {
+        'success': false,
+        'message': 'Akses ditolak: hanya Admin yang boleh mengubah data.'
+      };
+    } else if (response.statusCode == 422) {
+      return {
+        'success': false,
+        'message': body['message'] ?? 'Data tidak valid.',
+        'errors': body['errors']
+      };
+    } else {
+      return {
+        'success': false,
+        'message': body['message'] ?? 'Gagal memperbarui data'
+      };
+    }
   }
 
-  // 6. DELETE Hapus Informasi (Admin)
-  static Future<bool> deleteInformation(int id) async {
+  // 6. DELETE Hapus Informasi (Khusus Admin)
+  static Future<void> deleteInformation(int id) async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) {
+      throw Exception('Sesi habis. Silakan login ulang.');
+    }
+
     final response = await http.delete(
       Uri.parse('$baseUrl/informations/$id'),
-      headers: _headers(),
+      headers: _headers(token: token),
     );
-    return response.statusCode == 200 || response.statusCode == 204;
+
+    if (response.statusCode != 200 && response.statusCode != 204) {
+      final body = response.body.isNotEmpty ? jsonDecode(response.body) : {};
+      throw Exception(body['message'] ?? 'Gagal menghapus data (${response.statusCode})');
+    }
   }
 }
