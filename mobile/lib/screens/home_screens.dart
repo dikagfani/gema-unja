@@ -478,7 +478,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ).then((_) => _loadData());
               },
               icon: const Icon(Icons.admin_panel_settings, size: 18),
-              label: const Text('Login Admin',
+              label: const Text('Masuk',
               style: TextStyle(fontWeight: FontWeight.bold),),
               style: ElevatedButton.styleFrom(
                 backgroundColor: GemaColors.primaryYellow,
