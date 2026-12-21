@@ -116,4 +116,23 @@ class ApiService {
       };
     }
   }
+
+  // 5. PUT Edit Informasi (Admin)
+  static Future<bool> updateInformation(int id, Map<String, dynamic> data) async {
+    final response = await http.put(
+      Uri.parse('$baseUrl/informations/$id'),
+      headers: _headers(),
+      body: jsonEncode(data),
+    );
+    return response.statusCode == 200;
+  }
+
+  // 6. DELETE Hapus Informasi (Admin)
+  static Future<bool> deleteInformation(int id) async {
+    final response = await http.delete(
+      Uri.parse('$baseUrl/informations/$id'),
+      headers: _headers(),
+    );
+    return response.statusCode == 200 || response.statusCode == 204;
+  }
 }
