@@ -69,6 +69,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
         title: const Text('Hapus Informasi?'),
         content: Text('Yakin ingin menghapus "${item.namaInformasi}" dari daftar?',
         ),
