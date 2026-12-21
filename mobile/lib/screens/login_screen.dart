@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../services/api_service.dart';
-import 'admin_form_screen.dart';
+import 'admin_dashboard_screen.dart';
 
 // BAGIAN 1: LOGIN SCREEN Halaman login khusus untuk admin GEMA UNJA
 class LoginScreen extends StatefulWidget {
@@ -30,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (result['success'] == true) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const AdminFormScreen()),
+          MaterialPageRoute(builder: (_) => const AdminDashboardScreen()),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
