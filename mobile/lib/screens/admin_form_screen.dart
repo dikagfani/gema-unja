@@ -41,13 +41,22 @@ class _AdminFormScreenState extends State<AdminFormScreen> {
       _deskripsiCtrl.text = info.deskripsi;
       _benefitCtrl.text = info.benefit;
       _syaratCtrl.text = info.persyaratan;
-      _bukaCtrl.text = info.tanggalPembukaan;
-      _tutupCtrl.text = info.tanggalPenutupan;
+      _bukaCtrl.text = _formatTanggalInput(info.tanggalPembukaan);
+      _tutupCtrl.text = _formatTanggalInput(info.tanggalPenutupan);
       _daftarCtrl.text = info.tautanPendaftaran;
       _sosmedCtrl.text = info.tautanMediaSosial;
     }
   }
 
+// Format tanggal API menjadi DD-MM-YYYY
+String _formatTanggalInput(String tanggal) {
+  if (tanggal.isEmpty) return '';
+  final date = DateTime.parse(tanggal);
+
+  return '${date.day.toString().padLeft(2, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.year}';
+}
   @override
   void dispose() {
     _jenisCtrl.dispose();

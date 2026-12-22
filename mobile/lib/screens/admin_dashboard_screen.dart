@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/screens/home_screens.dart';
 import '../models/information_model.dart';
 import '../services/api_service.dart';
 import '../main.dart';
@@ -114,7 +115,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     if (!mounted) return;
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
       (_) => false,
     );
   }
@@ -140,7 +141,24 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     }
     return kategori[0].toUpperCase() + kategori.substring(1).toLowerCase();
   }
-// BAGIAN 11: UI CARD INFORMASI ADMIN
+
+// BAGIAN 11: STATUS PENDAFTARAN Menentukan status berdasarkan tanggal penutupan
+  String _getStatusPendaftaran(String tanggalPenutupan) {
+    final tanggalTutup = DateTime.parse(tanggalPenutupan);
+    final sekarang = DateTime.now();
+    final hariIni = DateTime(sekarang.year, sekarang.month, sekarang.day);
+    final batasTanggal = DateTime(
+      tanggalTutup.year,
+      tanggalTutup.month,
+      tanggalTutup.day,
+    );
+
+    if (hariIni.isAfter(batasTanggal)) {
+      return 'Tutup';
+    }
+    return 'Buka';
+  }
+// BAGIAN 12: UI CARD INFORMASI ADMIN
   Widget _buildAdminInformationCard(Information info) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -189,7 +207,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
                     onPressed: () => _bukaFormEdit(info),
                     icon: const Icon(
                       Icons.edit_outlined,
-                      color: Colors.blue,
+                      color: GemaColors.darkText,
                       size: 20,
                     ),
                   ),
@@ -253,9 +271,11 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
               ),
               const SizedBox(width: 6),
               Text(
-                'Tutup: ${_formatDate(info.tanggalPenutupan)}',
-                style: const TextStyle(
-                  color: GemaColors.secondaryText,
+                '${_getStatusPendaftaran(info.tanggalPenutupan)}: ${_formatDate(info.tanggalPenutupan)}',
+                style: TextStyle(
+                  color: _getStatusPendaftaran(info.tanggalPenutupan) == 'Buka'
+                      ? Colors.green
+                      : Colors.red,
                   fontSize: 12,
                 ),
               ),
@@ -265,7 +285,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       ),
     );
   }
-// BAGIAN 12: KONTEN DASHBOARD ADMIN (Mengatur judul halaman, tombol tambah, jumlah informasi, dan daftar card)
+// BAGIAN 13: KONTEN DASHBOARD ADMIN (Mengatur judul halaman, tombol tambah, jumlah informasi, dan daftar card)
   Widget _bangunIsiHalaman() {
     if (_sedangMemuat) {                    // Loading saat halaman memuat
       return const Center(
@@ -379,7 +399,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     );
   }
 
-// BAGIAN 13: MAIN DASHBOARD ADMIN (Mengatur Scaffold, AppBar, tombol refresh, logout, dan konten dashboard)
+// BAGIAN 14: MAIN DASHBOARD ADMIN (Mengatur Scaffold, AppBar, tombol refresh, logout, dan konten dashboard)
   @override
   Widget build(BuildContext context) {
     return Scaffold(

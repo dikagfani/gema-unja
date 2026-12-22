@@ -65,7 +65,19 @@ class _HomeScreenState extends State<HomeScreen> {
       return date;
     }
   }
-// BAGIAN 6: FILTER INFORMASI Mengatur pencarian dan penyaringan berdasarkan kategori
+
+  // BAGIAN 6: STATUS PENDAFTARAN Menentukan status buka atau tutup berdasarkan tanggal penutupan
+  String _getStatusPendaftaran(String tanggalPenutupan) {
+    final tanggalTutup = DateTime.parse(tanggalPenutupan);
+    final sekarang = DateTime.now();
+    if (sekarang.isAfter(tanggalTutup)) {
+      return 'Tutup';
+    } else {
+      return 'Buka';
+    }
+  }
+
+// BAGIAN 7: FILTER INFORMASI Mengatur pencarian dan penyaringan berdasarkan kategori
   List<Information> _filterInformations(List<Information> items) {
     return items.where((info) {
       final matchesCategory =               // Filter berdasarkan kategori yang dipilih
@@ -79,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return matchesCategory && matchesSearch;
     }).toList();
   }
-// BAGIAN 7: UI CARD KATEGORI Mengatur tampilan setiap kartu kategori
+// BAGIAN 8: UI CARD KATEGORI Mengatur tampilan setiap kartu kategori
   Widget _buildCategoryCard(Map<String, dynamic> category) {
     final String categoryValue = category['value'];               // Mengambil nilai kategori yang sedang dipilih
     final bool isSelected = _selectedCategory == categoryValue;   // Mengecek apakah kategori ini sedang aktif
@@ -139,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-// BAGIAN 8: UI CARD INFORMASI Mengatur tampilan informasi terbaru dari API
+// BAGIAN 9: UI CARD INFORMASI Mengatur tampilan informasi terbaru dari API
   Widget _buildInformationCard(Information info) {
     bool isHovered = false;   // Menyimpan kondisi hover
     return StatefulBuilder(
@@ -256,9 +268,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'Tutup: ${_formatDate(info.tanggalPenutupan)}',
-                          style: const TextStyle(
-                            color: GemaColors.secondaryText,
+                          '${_getStatusPendaftaran(info.tanggalPenutupan)}: ${_formatDate(info.tanggalPenutupan)}',
+                          style: TextStyle(
+                            color: _getStatusPendaftaran(info.tanggalPenutupan) == 'Buka'
+                            ? Colors.green
+                            : Colors.red,
                             fontSize: 12,
                           ),
                         ),
@@ -274,7 +288,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-// BAGIAN 9: KONTEN HALAMAN HOME Mengatur susunan banner, search, kategori, dan informasi
+// BAGIAN 10: KONTEN HALAMAN HOME Mengatur susunan banner, search, kategori, dan informasi
   Widget _buildHomeContent(List<Information> items) {
     final filteredItems = _filterInformations(items);   // Mengambil data yang sudah difilter
     return ListView(
@@ -452,7 +466,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-// BAGIAN 10 MAIN HOME SCREEN Mengatur Scaffold, AppBar, RefreshIndicator, FutureBuilder, loading, dan error
+// BAGIAN 11 MAIN HOME SCREEN Mengatur Scaffold, AppBar, RefreshIndicator, FutureBuilder, loading, dan error
   @override
   Widget build(BuildContext context) {
     return Scaffold(
