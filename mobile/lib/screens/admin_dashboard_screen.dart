@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/screens/home_screens.dart';
+
 import '../models/information_model.dart';
 import '../services/api_service.dart';
 import '../main.dart';
@@ -12,19 +13,21 @@ class AdminDashboardScreen extends StatefulWidget {
   @override
   State<AdminDashboardScreen> createState() => _GemaAdminPanelState();
 }
+
 // BAGIAN 2: State dan Controller
 class _GemaAdminPanelState extends State<AdminDashboardScreen> {
   bool _sedangMemuat = true; // Menyimpan status loading halaman
   String? _pesanKendala; // Menyimpan pesan error jika API gagal
   List<Information> _daftarInfo = []; // Menyimpan seluruh data informasi
 
-// BAGIAN 3: INIT STATE Mengatur proses awal ketika halaman dashboard dibuka
+  // BAGIAN 3: INIT STATE Mengatur proses awal ketika halaman dashboard dibuka
   @override
   void initState() {
     super.initState();
     _ambilDataTerbaru(); // Memanggil API untuk mengambil data informasi
   }
-// BAGIAN 4: Mengambil seluruh data informasi dari API Laravel
+
+  // BAGIAN 4: Mengambil seluruh data informasi dari API Laravel
   Future<void> _ambilDataTerbaru() async {
     setState(() {
       _sedangMemuat = true;
@@ -45,7 +48,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       });
     }
   }
-// BAGIAN 5: Membuka halaman untuk menambahkan informasi baru
+
+  // BAGIAN 5: Membuka halaman untuk menambahkan informasi baru
   Future<void> _bukaFormTambah() async {
     final adaPerubahan = await Navigator.push<bool>(
       context,
@@ -55,7 +59,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       _ambilDataTerbaru();
     }
   }
-// BAGIAN 6: Membuka halaman Form Edit untuk mengubah informasi yang dipilih
+
+  // BAGIAN 6: Membuka halaman Form Edit untuk mengubah informasi yang dipilih
   Future<void> _bukaFormEdit(Information item) async {
     final adaPerubahan = await Navigator.push<bool>(
       context,
@@ -65,7 +70,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       _ambilDataTerbaru();
     }
   }
-// BAGIAN 7: Menampilkan konfirmasi sebelum menghapus data
+
+  // BAGIAN 7: Menampilkan konfirmasi sebelum menghapus data
   Future<void> _konfirmasiDanHapus(Information item) async {
     final setuju = await showDialog<bool>(
       context: context,
@@ -73,7 +79,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         title: const Text('Hapus Informasi?'),
-        content: Text('Yakin ingin menghapus "${item.namaInformasi}" dari daftar?',
+        content: Text(
+          'Yakin ingin menghapus "${item.namaInformasi}" dari daftar?',
         ),
         actions: [
           TextButton(
@@ -109,7 +116,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     }
   }
 
-// BAGIAN 8: Logout Admin Mengakhiri sesi admin dan kembali ke halaman login
+  // BAGIAN 8: Logout Admin Mengakhiri sesi admin dan kembali ke halaman login
   Future<void> _keluarAdmin() async {
     await ApiService.logout();
     if (!mounted) return;
@@ -119,7 +126,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       (_) => false,
     );
   }
-// BAGIAN 9: FORMAT TANGGAL Mengubah format tanggal YYYY-MM-DD menjadi DD/MM/YYYY
+
+  // BAGIAN 9: FORMAT TANGGAL Mengubah format tanggal YYYY-MM-DD menjadi DD/MM/YYYY
   String _formatDate(String date) {
     try {
       final parsedDate = DateTime.parse(date);
@@ -131,7 +139,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       return date;
     }
   }
-// BAGIAN 10: FORMAT KATEGORI Mengatur penulisan nama tag seperti Home Screen
+
+  // BAGIAN 10: FORMAT KATEGORI Mengatur penulisan nama tag seperti Home Screen
   String _formatKategori(String kategori) {
     if (kategori.toLowerCase() == 'ukm') {
       return 'UKM';
@@ -142,7 +151,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     return kategori[0].toUpperCase() + kategori.substring(1).toLowerCase();
   }
 
-// BAGIAN 11: STATUS PENDAFTARAN Menentukan status berdasarkan tanggal penutupan
+  // BAGIAN 11: STATUS PENDAFTARAN Menentukan status berdasarkan tanggal penutupan
   String _getStatusPendaftaran(String tanggalPenutupan) {
     final tanggalTutup = DateTime.parse(tanggalPenutupan);
     final sekarang = DateTime.now();
@@ -158,7 +167,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     }
     return 'Buka';
   }
-// BAGIAN 12: UI CARD INFORMASI ADMIN
+
+  // BAGIAN 12: UI CARD INFORMASI ADMIN
   Widget _buildAdminInformationCard(Information info) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -181,7 +191,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(                                // Tag Kategori
+              Container(
+                // Tag Kategori
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
                   vertical: 5,
@@ -200,9 +211,10 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
                 ),
               ),
 
-              Row(             
+              Row(
                 children: [
-                  IconButton(                   // Button Edit Informasi
+                  IconButton(
+                    // Button Edit Informasi
                     tooltip: 'Edit',
                     onPressed: () => _bukaFormEdit(info),
                     icon: const Icon(
@@ -211,7 +223,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
                       size: 20,
                     ),
                   ),
-                  IconButton(                   // Button Hapus 
+                  IconButton(
+                    // Button Hapus
                     tooltip: 'Hapus',
                     onPressed: () => _konfirmasiDanHapus(info),
                     icon: const Icon(
@@ -227,7 +240,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
 
           const SizedBox(height: 12),
 
-          Text(                               // Judul Informasi
+          Text(
+            // Judul Informasi
             info.namaInformasi,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -240,7 +254,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
 
           const SizedBox(height: 8),
 
-          Row(                                // Nama Penyelenggara
+          Row(
+            // Nama Penyelenggara
             children: [
               const Icon(
                 Icons.business_outlined,
@@ -262,7 +277,8 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
 
           const SizedBox(height: 8),
 
-          Row(                                // Tanggal Penutupan
+          Row(
+            // Tanggal Penutupan
             children: [
               const Icon(
                 Icons.calendar_today_outlined,
@@ -285,18 +301,22 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       ),
     );
   }
-// BAGIAN 13: KONTEN DASHBOARD ADMIN (Mengatur judul halaman, tombol tambah, jumlah informasi, dan daftar card)
+
+  // BAGIAN 13: KONTEN DASHBOARD ADMIN (Mengatur judul halaman, tombol tambah, jumlah informasi, dan daftar card)
   Widget _bangunIsiHalaman() {
-    if (_sedangMemuat) {                    // Loading saat halaman memuat
+    if (_sedangMemuat) {
+      // Loading saat halaman memuat
       return const Center(
         child: CircularProgressIndicator(color: GemaColors.primaryYellow),
       );
     }
-    if (_pesanKendala != null) {            // Error ditampilkan ketika gagal mengambil data dari API
+    if (_pesanKendala != null) {
+      // Error ditampilkan ketika gagal mengambil data dari API
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
                 Icons.error_outline,
@@ -326,31 +346,12 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Expanded(
-                child: Text('Kelola Informasi',
+                child: Text(
+                  'Kelola Informasi',
                   style: TextStyle(
                     color: GemaColors.darkText,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              ElevatedButton.icon(                      // Button Tambah Informasi
-                onPressed: _bukaFormTambah,
-                icon: const Icon(Icons.add, size: 18),
-                label: const Text(
-                  'Tambah',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: GemaColors.primaryYellow,
-                  foregroundColor: GemaColors.darkText,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
@@ -359,9 +360,9 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
 
           const SizedBox(height: 18),
 
-          if (_daftarInfo.isNotEmpty)             // Menampilkan Card Informasi
+          if (_daftarInfo.isNotEmpty) // Menampilkan Card Informasi
             ..._daftarInfo.map((info) => _buildAdminInformationCard(info))
-          else                                    // Kondisi saat belum ada informasi
+          else // Kondisi saat belum ada informasi
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(24),
@@ -377,14 +378,16 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
                     color: GemaColors.secondaryText,
                   ),
                   SizedBox(height: 10),
-                  Text('Belum ada informasi',
+                  Text(
+                    'Belum ada informasi',
                     style: TextStyle(
                       color: GemaColors.darkText,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   SizedBox(height: 5),
-                  Text('Tekan tombol Tambah untuk menambahkan informasi baru.',
+                  Text(
+                    'Tekan tombol Tambah untuk menambahkan informasi baru.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: GemaColors.secondaryText,
@@ -399,7 +402,7 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
     );
   }
 
-// BAGIAN 14: MAIN DASHBOARD ADMIN (Mengatur Scaffold, AppBar, tombol refresh, logout, dan konten dashboard)
+  // BAGIAN 14: MAIN DASHBOARD ADMIN (Mengatur Scaffold, AppBar, tombol refresh, logout, dan konten dashboard)
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -408,16 +411,19 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
         backgroundColor: GemaColors.background,
         foregroundColor: GemaColors.darkText,
         elevation: 0,
-        title: const Text('Dashboard Admin GEMA UNJA',
+        title: const Text(
+          'Dashboard Admin GEMA UNJA',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
-          IconButton(                       // Tombol Muat Ulang
+          IconButton(
+            // Tombol Muat Ulang
             tooltip: 'Muat Ulang',
             onPressed: _ambilDataTerbaru,
             icon: const Icon(Icons.refresh),
           ),
-          IconButton(                       // Tombol Logout
+          IconButton(
+            // Tombol Logout
             tooltip: 'Logout',
             onPressed: _keluarAdmin,
             icon: const Icon(Icons.logout),
@@ -426,6 +432,29 @@ class _GemaAdminPanelState extends State<AdminDashboardScreen> {
       ),
 
       body: _bangunIsiHalaman(),
+
+      floatingActionButton: Material(
+        color: GemaColors.primaryYellow,
+        elevation: 2,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          onTap: _bukaFormTambah,
+          borderRadius: BorderRadius.circular(24),
+          child: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.add, size: 18),
+                SizedBox(width: 6),
+                Text('Tambah Informasi',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

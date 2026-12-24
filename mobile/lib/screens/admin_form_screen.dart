@@ -124,13 +124,13 @@ String _formatTanggalInput(String tanggal) {
         Navigator.pop(context, true);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(res['message'] ?? 'Gagal menyimpan data')),
+          SnackBar(content: Text(res['message'] ?? 'Gagal menyimpan informasi. Silakan coba lagi.')),
         );
       }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
+        SnackBar(content: Text('Terjadi Kesalahan: $e')),
       );
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -197,6 +197,145 @@ String _formatTanggalInput(String tanggal) {
     );
   }
 
+  // Dropdown Jenis Informasi
+  
+// Dropdown Jenis Informasi menggunakan Bottom Sheet
+  Widget _dropdownJenis(String label, TextEditingController ctrl) {
+    const jenisList = ['beasiswa', 'lomba', 'bootcamp', 'ukm', 'workshop'];
+    String formatJenis(String jenis) {
+      return jenis == 'ukm'
+          ? 'UKM'
+          : jenis[0].toUpperCase() + jenis.substring(1);
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: FormField<String>(
+        initialValue: jenisList.contains(ctrl.text) ? ctrl.text : null,
+        validator: (value) {
+          return value == null ? '$label wajib dipilih' : null;
+        },
+        builder: (field) {
+          return InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () async {
+              final pilihan = await showModalBottomSheet<String>(
+                context: context,
+                backgroundColor: GemaColors.background,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                builder: (context) {
+                  return SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const Text('Pilih Jenis Informasi',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: GemaColors.darkText,
+                            ),
+                          ),
+                          const SizedBox(height: 12),...jenisList.map((jenis) {
+                            final terpilih = field.value == jenis;
+                            return ListTile(
+                              title: Text(
+                                formatJenis(jenis),
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  color: GemaColors.darkText,
+                                ),
+                              ),
+                              selected: terpilih,
+                              selectedTileColor: GemaColors.lightYellow,
+                              hoverColor: const Color.fromARGB(255,255,251,235,),
+                              trailing: terpilih
+                                  ? const Icon(
+                                      Icons.check,
+                                      color: GemaColors.darkText,
+                                    )
+                                  : null,
+                              onTap: () {
+                                Navigator.pop(context, jenis);
+                              },
+                            );
+                          }),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              );
+
+              if (pilihan != null) {
+                field.didChange(pilihan);
+                ctrl.text = pilihan;
+              }
+            },
+            child: InputDecorator(
+              decoration: InputDecoration(
+                labelText: label,
+                labelStyle: const TextStyle(
+                  color: GemaColors.darkText,
+                  fontSize: 12,
+                ),
+                floatingLabelStyle: const TextStyle(
+                  color: GemaColors.darkText,
+                  fontSize: 12,
+                ),
+                filled: true,
+                fillColor: GemaColors.background,
+                hoverColor: const Color.fromARGB(255, 255, 251, 235),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
+                suffixIcon: const Icon(
+                  Icons.keyboard_arrow_down,
+                  color: GemaColors.secondaryText,
+                ),
+                errorText: field.errorText,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: Color(0xFFE8EAF0)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: GemaColors.primaryYellow,
+                    width: 1.5,
+                  ),
+                ),
+              ),
+              child: Text(
+                field.value == null ? '' : formatJenis(field.value!),
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: GemaColors.darkText,
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
 //BAGIAN 5: MAIN ADMIN FORM SCREEN (Mengatur AppBar, form, dan tombol simpan)
   @override
   Widget build(BuildContext context) {
@@ -210,7 +349,7 @@ String _formatTanggalInput(String tanggal) {
         ),
         actions: [
           IconButton(
-            tooltip: 'Logout',
+            tooltip: 'Keluar',
             icon: const Icon(Icons.logout),
             onPressed: () async {
               await ApiService.logout();
@@ -250,7 +389,7 @@ String _formatTanggalInput(String tanggal) {
                 const SizedBox(height: 28),
 
                 // FORM DATA INFORMASI
-                _field('Jenis Informasi(Beasiswa, Lomba, UKM, Bootcamp)', _jenisCtrl),
+                _dropdownJenis('Jenis Informasi', _jenisCtrl),
                 _field('Nama Informasi', _namaCtrl),
                 _field('Penyelenggara', _penyelenggaraCtrl),
                 _field('Deskripsi', _deskripsiCtrl, maxLines: 3),

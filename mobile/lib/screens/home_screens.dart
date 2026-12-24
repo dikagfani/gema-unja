@@ -314,7 +314,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 8),
               const Text(
                 'Temukan berbagai informasi beasiswa, '   // Deskripsi banner
-                'lomba, dan kegiatan menarik untuk '
+                'lomba, dan kegiatan menarik di GEMA UNJA untuk '
                 'mengembangkan potensimu.',
                 style: TextStyle(color: GemaColors.darkText, fontSize: 13, height: 1.5),
               ),
@@ -481,30 +481,24 @@ class _HomeScreenState extends State<HomeScreen> {
             fontSize: 20,
           ),
         ),
-        actions: [                       // Tombol Login Admin di bagian kanan header
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: ElevatedButton.icon(
-              onPressed: () {
-                Navigator.push(         // Membuka halaman login admin
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
-                ).then((_) => _loadData());
-              },
-              icon: const Icon(Icons.admin_panel_settings, size: 18),
-              label: const Text('Masuk',
-              style: TextStyle(fontWeight: FontWeight.bold),),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: GemaColors.primaryYellow,
-                foregroundColor: GemaColors.darkText,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
+        actions: [
+          IconButton(
+            tooltip: 'Login Admin',       //Ikon Tombol login admin di kanan
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+              ).then((_) => _loadData());
+            },
+            icon: const Icon(
+              Icons.admin_panel_settings,
+              color: GemaColors.darkText,
+              size: 24,
             ),
           ),
+          const SizedBox(width: 8),
         ],
+
       ),
       //REFRESH INDICATOR Memungkinkan pengguna menarik halaman ke bawah untuk memuat ulang data informasi
       body: RefreshIndicator(
