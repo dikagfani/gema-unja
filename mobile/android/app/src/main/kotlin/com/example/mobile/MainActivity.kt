@@ -1,4 +1,4 @@
-package com.example.mobile
+package id.ac.unja.gema
 
 import io.flutter.embedding.android.FlutterActivity
 
